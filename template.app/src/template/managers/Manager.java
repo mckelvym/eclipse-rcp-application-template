@@ -18,9 +18,9 @@ import template.models.IModel;
 import template.models.impl.EmptyModel;
 import template.presenters.FileRenamePresenter;
 import template.presenters.IPresenter;
-import template.views.IFileRenameView;
+import template.views.ITemplateView;
 import template.views.IView;
-import template.views.impl.FileRenameView;
+import template.views.impl.TemplateView;
 
 import com.google.common.collect.HashMultiset;
 import com.google.common.collect.ImmutableMultiset;
@@ -81,15 +81,15 @@ public class Manager
 			{
 				return new EmptyModel();
 			}
-		}, new Callable<IFileRenameView>()
+		}, new Callable<ITemplateView>()
 		{
 
 			@Override
-			public IFileRenameView call() throws Exception
+			public ITemplateView call() throws Exception
 			{
 
-				return (IFileRenameView) m_WorkbenchWindow.getActivePage()
-						.showView(FileRenameView.ID);
+				return (ITemplateView) m_WorkbenchWindow.getActivePage()
+						.showView(TemplateView.ID);
 			}
 		});
 	}

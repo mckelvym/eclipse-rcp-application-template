@@ -17,7 +17,7 @@ import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Table;
 
-import template.views.IFileRenameView;
+import template.views.ITemplateView;
 
 import com.google.common.base.Objects;
 
@@ -27,16 +27,16 @@ import com.google.common.base.Objects;
  * @author mckelvym
  * 
  */
-public class FileRenameView extends AbstractViewPart implements IFileRenameView
+public class TemplateView extends AbstractViewPart implements ITemplateView
 {
-	public static final String	ID	= FileRenameView.class.getName()
+	public static final String	ID	= TemplateView.class.getName()
 											.toLowerCase();
-	private static final Logger	log	= Logger.getLogger(FileRenameView.class);
+	private static final Logger	log	= Logger.getLogger(TemplateView.class);
 	private Table				m_Table;
 	protected TableViewer		m_TableViewer;
 	protected Button			m_AddFilesButton;
 
-	public FileRenameView()
+	public TemplateView()
 	{
 
 	}

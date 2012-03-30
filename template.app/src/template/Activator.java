@@ -1,5 +1,7 @@
 package template;
 
+import static template.constants.IConstants.LOG_FILE_PATH;
+
 import java.net.URL;
 
 import org.apache.log4j.BasicConfigurator;
@@ -9,9 +11,12 @@ import org.eclipse.core.runtime.FileLocator;
 import org.eclipse.core.runtime.Path;
 import org.eclipse.core.runtime.Platform;
 import org.eclipse.jface.resource.ImageDescriptor;
+import org.eclipse.jface.viewers.deferred.IConcurrentModel;
 import org.eclipse.ui.plugin.AbstractUIPlugin;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleContext;
+
+import template.constants.IConstants;
 
 /**
  * The activator class controls the plug-in life cycle
@@ -20,15 +25,11 @@ import org.osgi.framework.BundleContext;
  */
 public class Activator extends AbstractUIPlugin
 {
-
-	// The plug-in ID
-	public static final String	PLUGIN_ID	= Activator.class
-													.getName()
-													.replace(
-															"."
-																	+ Activator.class
-																			.getSimpleName(),
-															"");
+	/**
+	 * This is kept because it might be "expected" to be here...(by other
+	 * programmers)
+	 */
+	public static final String	PLUGIN_ID	= IConstants.PLUGIN_ID;
 
 	// The shared instance
 	private static Activator	plugin;
@@ -47,13 +48,13 @@ public class Activator extends AbstractUIPlugin
 	 * Returns an image descriptor for the image file at the given plug-in
 	 * relative path
 	 * 
-	 * @param path
+	 * @param p_Path
 	 *            the path
 	 * @return the image descriptor
 	 */
-	public static ImageDescriptor getImageDescriptor(final String path)
+	public static ImageDescriptor getImageDescriptor(final String p_Path)
 	{
-		return imageDescriptorFromPlugin(PLUGIN_ID, path);
+		return imageDescriptorFromPlugin(PLUGIN_ID, p_Path);
 	}
 
 	/**
@@ -65,8 +66,7 @@ public class Activator extends AbstractUIPlugin
 		 * Get the path to the log4j properties file.
 		 */
 		final Bundle bundle = Platform.getBundle(Activator.PLUGIN_ID);
-		final URL url = FileLocator.find(bundle, new Path("/log4j.properties"),
-				null);
+		final URL url = FileLocator.find(bundle, new Path(LOG_FILE_PATH), null);
 		if (url != null)
 		{
 			PropertyConfigurator.configure(url);
@@ -89,9 +89,9 @@ public class Activator extends AbstractUIPlugin
 	 * )
 	 */
 	@Override
-	public void start(final BundleContext context) throws Exception
+	public void start(final BundleContext p_Context) throws Exception
 	{
-		super.start(context);
+		super.start(p_Context);
 		plugin = this;
 	}
 
@@ -102,9 +102,9 @@ public class Activator extends AbstractUIPlugin
 	 * )
 	 */
 	@Override
-	public void stop(final BundleContext context) throws Exception
+	public void stop(final BundleContext p_Context) throws Exception
 	{
 		plugin = null;
-		super.stop(context);
+		super.stop(p_Context);
 	}
 }

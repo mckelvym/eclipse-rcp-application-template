@@ -16,24 +16,24 @@
       <perspective
             name="Perspective"
             class="template.Perspective"
-            id="file_rename_gui.perspective">
+            id="template.perspective">
       </perspective>
    </extension>
    <extension
          point="org.eclipse.ui.views">
       <view
-            name="File Rename"
-            class="template.views.impl.FileRenameView"
-            id="file_rename_gui.views.impl.filerenameview">
+            name="App Template"
+            class="template.views.impl.TemplateView"
+            id="template.views.impl.templateview">
       </view>
    </extension>
    <extension
          point="org.eclipse.ui.perspectiveExtensions">
       <perspectiveExtension
-            targetID="file_rename_gui.perspective">
+            targetID="template.perspective">
          <view
                closeable="false"
-               id="file_rename_gui.views.impl.filerenameview"
+               id="template.views.impl.templateview"
                minimized="false"
                moveable="false"
                relationship="left"
@@ -61,11 +61,11 @@
          id="product"
          point="org.eclipse.core.runtime.products">
       <product
-            application="file_rename_gui.application"
-            name="File Renamer">
+            application="template.application"
+            name="Application Template">
          <property
                name="windowImages"
-               value="icons/alt_window_16.gif,icons/alt_window_32.gif">
+               value="icons/16x16.png,icons/32x32.png,icons/48x48.png,icons/64x64.png,icons/128x128.png">
          </property>
       </product>
    </extension>

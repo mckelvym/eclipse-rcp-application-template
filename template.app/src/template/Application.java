@@ -20,7 +20,7 @@ public class Application implements IApplication
 	 * IApplicationContext)
 	 */
 	@Override
-	public Object start(final IApplicationContext context)
+	public Object start(final IApplicationContext p_Context)
 	{
 		final Display display = PlatformUI.createDisplay();
 		try
