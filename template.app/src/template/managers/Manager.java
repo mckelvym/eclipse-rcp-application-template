@@ -10,13 +10,15 @@ import static com.google.common.base.Preconditions.checkState;
 import java.util.concurrent.Callable;
 
 import org.apache.log4j.Logger;
+import org.eclipse.swt.SWT;
 import org.eclipse.swt.graphics.Point;
+import org.eclipse.swt.widgets.MessageBox;
 import org.eclipse.ui.IWorkbenchWindow;
 import org.eclipse.ui.application.IWorkbenchWindowConfigurer;
 
 import template.models.IModel;
-import template.models.impl.EmptyModel;
-import template.presenters.FileRenamePresenter;
+import template.models.impl.TemplateModel;
+import template.presenters.TemplatePresenter;
 import template.presenters.IPresenter;
 import template.views.ITemplateView;
 import template.views.IView;
@@ -43,11 +45,11 @@ public class Manager
 		return Holder.INSTANCE;
 	}
 
-	private IWorkbenchWindowConfigurer										m_WorkbenchWindowConfigurer;
+	private IWorkbenchWindowConfigurer									m_WorkbenchWindowConfigurer;
 
-	private IWorkbenchWindow												m_WorkbenchWindow;
+	private IWorkbenchWindow											m_WorkbenchWindow;
 
-	protected HashMultiset<IPresenter<? extends IModel, ? extends IView>>	m_Presenters;
+	private HashMultiset<IPresenter<? extends IModel, ? extends IView>>	m_Presenters;
 
 	private Manager()
 	{
@@ -70,16 +72,16 @@ public class Manager
 		return m_WorkbenchWindow;
 	}
 
-	private IPresenter<? extends IModel, ? extends IView> internalInitFileRenamePresenter()
+	private IPresenter<? extends IModel, ? extends IView> internalInitTemplatePresenter()
 			throws Exception
 	{
-		return new FileRenamePresenter(new Callable<IModel>()
+		return new TemplatePresenter(new Callable<IModel>()
 		{
 
 			@Override
 			public IModel call() throws Exception
 			{
-				return new EmptyModel();
+				return new TemplateModel();
 			}
 		}, new Callable<ITemplateView>()
 		{
@@ -98,12 +100,16 @@ public class Manager
 	{
 		try
 		{
-			m_Presenters.add(internalInitFileRenamePresenter());
+			m_Presenters.add(internalInitTemplatePresenter());
 		}
 		catch (final Exception e)
 		{
-			log.error("Unable to create file rename view.", e);
-			// TODO SHow error
+			log.error("Unable to create view(s).", e);
+			final MessageBox mb = new MessageBox(m_WorkbenchWindow.getShell(),
+					SWT.ICON_ERROR | SWT.OK);
+			mb.setText("Error");
+			mb.setMessage("Unable to create view(s).");
+			mb.open();
 		}
 	}
 
@@ -116,7 +122,25 @@ public class Manager
 		m_WorkbenchWindow = m_WorkbenchWindowConfigurer.getWindow();
 	}
 
+	public void preStartup()
+	{
+	}
+
 	public void postStartup()
+	{
+	}
+
+	/**
+	 * 
+	 * @return <code>true</code> to allow the workbench to proceed with
+	 *         shutdown, <code>false</code> to veto a non-forced shutdown
+	 */
+	public boolean preShutdown()
+	{
+		return true;
+	}
+
+	public void postWindowOpen()
 	{
 		checkState(m_WorkbenchWindowConfigurer != null);
 		internalInitMVP();

@@ -37,7 +37,7 @@ public class ApplicationWorkbenchWindowAdvisor extends WorkbenchWindowAdvisor
 		 * Delegate the responsibilities to the manager - it will create the
 		 * presenters.
 		 */
-		Manager.getInstance().postStartup();
+		Manager.getInstance().postWindowOpen();
 	}
 
 	@Override

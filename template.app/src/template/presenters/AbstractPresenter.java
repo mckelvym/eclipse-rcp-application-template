@@ -32,20 +32,12 @@ public abstract class AbstractPresenter<M extends IModel, V extends IView>
 		m_View = checkNotNull(p_ViewCallable.call());
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * @see file_rename_gui.presenters.IPresenter#getModel()
-	 */
 	@Override
 	public M getModel()
 	{
 		return m_Model;
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * @see file_rename_gui.presenters.IPresenter#getView()
-	 */
 	@Override
 	public V getView()
 	{

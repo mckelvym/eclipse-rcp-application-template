@@ -38,12 +38,6 @@ public abstract class AbstractViewPart extends ViewPart implements IView
 		m_PropertyListeners = new PropertyChangeSupport(this);
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * @see
-	 * file_rename_gui.util.IPropertyChangeListenable#addPropertyChangeListener
-	 * (java.beans.PropertyChangeListener)
-	 */
 	@Override
 	public void addPropertyChangeListener(final PropertyChangeListener listener)
 	{
@@ -78,12 +72,6 @@ public abstract class AbstractViewPart extends ViewPart implements IView
 		}
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * @see
-	 * file_rename_gui.util.IPropertyChangeListenable#firePropertyChange(java
-	 * .lang.String, java.lang.Object, java.lang.Object)
-	 */
 	@Override
 	public void firePropertyChange(final String propertyName,
 			final Object oldValue, final Object newValue)
@@ -92,12 +80,6 @@ public abstract class AbstractViewPart extends ViewPart implements IView
 				.firePropertyChange(propertyName, oldValue, newValue);
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * @see
-	 * file_rename_gui.util.IPropertyChangeListenable#getPropertyChangeListeners
-	 * ()
-	 */
 	@Override
 	public PropertyChangeListener[] getPropertyChangeListeners()
 	{
@@ -136,10 +118,6 @@ public abstract class AbstractViewPart extends ViewPart implements IView
 		return shell;
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * @see file_rename_gui.util.IPropertyChangeListenable#hasListeners()
-	 */
 	@Override
 	public boolean hasListeners()
 	{
@@ -161,12 +139,6 @@ public abstract class AbstractViewPart extends ViewPart implements IView
 		return MessageDialog.openQuestion(getShell(), p_Title, p_Message);
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * @see
-	 * file_rename_gui.util.IPropertyChangeListenable#removePropertyChangeListener
-	 * (java.beans.PropertyChangeListener)
-	 */
 	@Override
 	public void removePropertyChangeListener(
 			final PropertyChangeListener listener)

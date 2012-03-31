@@ -8,7 +8,7 @@ import org.eclipse.ui.IPerspectiveFactory;
  */
 public class Perspective implements IPerspectiveFactory
 {
-	public static String	ID	= Perspective.class.getName().toLowerCase();
+	public static final String	ID	= Perspective.class.getName().toLowerCase();
 
 	@Override
 	public void createInitialLayout(final IPageLayout layout)

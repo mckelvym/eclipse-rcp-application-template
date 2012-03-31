@@ -13,10 +13,10 @@ import template.views.ITemplateView;
  * @author mckelvym
  * 
  */
-public class FileRenamePresenter extends
+public class TemplatePresenter extends
 		AbstractPresenter<IModel, ITemplateView>
 {
-	public FileRenamePresenter(final Callable<IModel> p_ModelCallable,
+	public TemplatePresenter(final Callable<IModel> p_ModelCallable,
 			final Callable<ITemplateView> p_ViewCallable) throws Exception
 	{
 		super(p_ModelCallable, p_ViewCallable);
